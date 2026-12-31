@@ -84,7 +84,6 @@ long int file_collector(FILE *handle, unsigned char **complete_file) {
 
     fseek(handle, 0, SEEK_END);
     file_size = ftell(handle);
-    //all_file_size += file_size;
     fseek(handle, 0, SEEK_SET);
 
     *complete_file = realloc(*complete_file, all_file_size + file_size);
