@@ -95,7 +95,7 @@ FILE* file_handler(const char *file) {
     handle = fopen(file, "r");
 
     if (handle == NULL) {
-        fprintf(stderr, "wzip: cannot open file\n");
+        fprintf(stderr, "my-zip: cannot open file\n");
         exit(1);
     }
     return handle;
