@@ -47,8 +47,7 @@ void user_input_reverser(FILE *input, FILE* output) {
                 fprintf(stderr, "malloc failed\n");
                 exit(1);
             } else {
-                // appending null terminator top the end of the array and loping through the row
-                revesed_string[total_chars] = '\0';
+                // looping through the row and adding to revesed_string
                 for (int i = 0; i < char_amount; i++) {
                     revesed_string[i] = row[i];
                 }
@@ -57,12 +56,13 @@ void user_input_reverser(FILE *input, FILE* output) {
         } else {
             // reallocating memory for next row and moving the elements in the array towards the end so new can be added to front
             revesed_string = realloc(revesed_string, total_chars);
-            memmove(revesed_string + (total_chars - move_position), revesed_string, move_position);
-            move_position = total_chars;
             if (revesed_string == NULL){
                 fprintf(stderr, "malloc failed\n");
                 exit(1);
             }
+            memmove(revesed_string + (total_chars - move_position), revesed_string, move_position);
+            move_position = total_chars;
+
             for (int i = 0; i < char_amount; i++) {
                 revesed_string[i] = row[i];
             }
@@ -79,10 +79,7 @@ void user_input_reverser(FILE *input, FILE* output) {
     }
     revesed_string[total_chars] = '\0';
 
-    /*deciding where to output depending on the inputs to file*/
-    if (input == stdin) {
-        fprintf(stdin, "%s", revesed_string);
-    }
+    /*printing to the user specified place*/
     if (output == NULL) {
         fprintf(stdout, "%s", revesed_string);
     } else {
@@ -128,6 +125,7 @@ int main(int argc, char *argv[]) {
                 rhandle = file_checker(argv[1], 1);
                 whandle = file_checker(argv[2], 2);
 
+                // initializing stat structs for both files
                 if (fstat(fileno(rhandle), &file_buf_1) != 0) {
                     exit(1);
                 }
@@ -135,6 +133,7 @@ int main(int argc, char *argv[]) {
                     exit(1);
                 }
 
+                // comparing the two opened files stat structs ino and dev numbers to see if the files are same or different
                 if (file_buf_1.st_ino != file_buf_2.st_ino || file_buf_1.st_dev != file_buf_2.st_dev) {
                     user_input_reverser(rhandle, whandle);
                     fclose(rhandle);
