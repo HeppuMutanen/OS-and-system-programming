@@ -15,7 +15,7 @@ FILE* file_checker(const char *file, int input) {
     }
     
     if (fhandle == NULL) {
-        fprintf(stderr, "cannot open file '%s'\n", file);
+        fprintf(stderr, "error: cannot open file '%s'\n", file);
         exit(1);
     }
     return fhandle;
