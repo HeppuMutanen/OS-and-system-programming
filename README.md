@@ -12,9 +12,9 @@ arrayn alussa johon se asetetaan.
 Lopuksi käännetyn inputin sisältö tulostetaan käyttäjän valitsemaan paikkaan (tiedosto tai stdout)
 
 ## Ohjelman käyttö
- - ./reverse <input> <output>
+ - ./reverse input output
  - kahdella komentorivi argumentilla ohjelma käyttää näistä ensimmäistä input tiedostona joka käännetään toiseen argumenttiin joka on output tiedosto
- - ./reverse <input>
+ - ./reverse input
  - yhdellä argumentilla ohjelma kääntää argumenttina annetun tiedoston standard outputtiin
  - ./reverse
  - jos ohjelma ajetaan ilman argumentteja lukee se standard inputista ja tulostaa standard outputtiin
@@ -31,7 +31,7 @@ Ohjelma ottaa sisään yhden tai useamman tiedoston ja käy jokaisen läpi tulos
 ohjelma hakee rivi kerrallaan merkit tiedostosta ja tallentaa ne dynaamisesti varattuun arrayhyn joka tulostetaan standard outputtiin.
 
 ### Ohjelman käyttö
-- ./my-cat <tiedosto1> <...>
+- ./my-cat tiedosto1 ...
 - ohjelmalle voi antaa yhden tai useamman argumentin (tiedoston) jonka se tulostaa standard outputtiin
 
  - Ohjelma on compilattu komennolla "gcc -o my-cat my-cat.c -Wall -Werror" ilman varoituksia tai erroreita.
@@ -46,9 +46,9 @@ läpi seuraavia kirjaimia kunnes koko keyword on löytynt tai seuraava merkki ei
 Jos ohjelma löytää täydellisen matchin tulostaa se kyseessä olevan rivin kokonaisuudessaan standard outputtiin.
 
 ### Ohjelman käyttö
-- ./my-grep <keyword> <tiedosto> <...>
+- ./my-grep keyword tiedosto ...
 - ensimmäinen argumentti on avainsana jota etsitään annetusta/annetuista tiedostoista, ohjelmalle voi antaa useamman kuin yhden tiedoston joista etsiä
-- ./my-grep <keyword>
+- ./my-grep keyword
 - ohjelman voi myös ajaa pelkällä avainsanahaulla jolloin se etsii avainsanaa standard inputista
 
  - Ohjelma on compilattu komennolla "gcc -o my-grep my-grep.c -Wall -Werror" ilman varoituksia tai erroreita.
@@ -66,7 +66,7 @@ otetaan tämä huomioon ja jatketaan laskurin kasvatusta jotta pakkausmuoto säi
 Lopuksi ohjelma tulostaa pakatun arrayn standard outputtiin,
 
 ### Ohjelman ajo
-- ./my-zip <input> <...> > <output.z>
+- ./my-zip input ... > output.z
 - ohjelma ottaa argumenttina yhden tai useamman tiedoston jotka pakata, pakattavien ohjelmien jälkeinen ">" uudelleenohjaa ohjelman ulostulon merkin jälkeisen tiedostoon esim "output.z"
 
  - Ohjelma on compilattu komennolla "gcc -o my-zip my-zip.c -Wall -Werror" ilman varoituksia tai erroreita.
@@ -82,7 +82,7 @@ kun sen hetkisen merkin kokonaislukumäärä on saatu kirjoitetaan tulostettavaa
 jonka jälkeen siirrytään seuraavaan pakettiin.
 
 ## Ohjelman ajo
-- ./my-unzip <input.z> <...> > <output.txt>
+- ./my-unzip input.z ... > output.txt
 - ohjelma ottaa argumennteina yhden tai useamman tiedoston joiden pakkaus tulisi purkaa, purkaminen tapahtuu tiedostoon joka on annettu uudelleenohjausmerkin ">" jälkeen
 
  - Ohjelma on compilattu komennolla "gcc -o my-unzip my-unzip.c -Wall -Werror" ilman varoituksia tai erroreita.
@@ -103,7 +103,7 @@ my-unzipissä ja pakkamalla takaisin yhdeksi 5 tavun paketiksi.
 Lopuksi yhdistetty array tulostetaan standard outputtiin.
 
 ## Ohjelman ajo
-- ./my-zip <input> <...> > <output.z>
+- ./my-zip input ... > output.z
 - ohjelma ottaa argumenttina yhden tai useamman tiedoston jotka pakata, pakattavien ohjelmien jälkeinen ">" uudelleenohjaa ohjelman ulostulon merkin jälkeisen tiedostoon esim "output.z"
 
  - Ohjelma on compilattu komennolla "gcc -o my-unzip my-unzip.c -Wall -Werror - pthread -O" ilman varoituksia tai erroreita.
