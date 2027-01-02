@@ -49,7 +49,7 @@ FILE* file_opener(const char *file) {
     handle = fopen(file, "r");
 
     if (handle == NULL) {
-        fprintf(stdout, "my-cat: cannot open file\n");
+        fprintf(stderr, "my-cat: cannot open file\n");
         exit(1);
     }
     return handle;
