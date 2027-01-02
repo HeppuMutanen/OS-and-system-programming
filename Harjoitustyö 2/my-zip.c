@@ -17,6 +17,8 @@ long int file_compressor(FILE* handle, unsigned char **compressed_file) {
     //looping throught the lines of the file and individual characters to add to the array
     while((char_amount = getline(&row, &row_len, handle)) != -1) {
 
+        /* checking if last rows last character matches the new rows first character
+        if it does, continue to count the same character from the new row + old row*/
         if (last_found_char == row[0]) {
 
             *compressed_file = realloc(*compressed_file, current_position);
@@ -53,12 +55,13 @@ long int file_compressor(FILE* handle, unsigned char **compressed_file) {
                 } else {
                     *compressed_file = realloc(*compressed_file, current_position + 5);
                     if (*compressed_file == NULL) {
-                        fprintf(stderr, "realloc failed\n");
+                        fprintf(stderr, "malloc failed\n");
                         exit(1);
                     }
                 }
 
-                // adding the amount of the same character found to the array in 4 byte binary
+                /* adding the amount of the same character found to the array in 4 byte binary 
+                by shifting the amount found by bitstatus that increments by 8 every loop 0-8-16-24 to get the only 8 bit binary*/
                 for (int pos = 0; pos < 4; pos++) {
                     (*compressed_file)[current_position + pos] = (char_match >> bitstatus) & 0xFF;
                     bitstatus += 8;
@@ -123,6 +126,7 @@ int main(int argc, char*argv[]) {
                 fprintf(stderr, "my-zip: file1 [file2 ...]\n");
                 exit(1);
             }
+    // adding '\0' to the end of the array before printing then freeing the memory
     compressed_file = realloc(compressed_file, current_position + 1);
     if (compressed_file == NULL) {
         fprintf(stderr, "realloc failed\n");
