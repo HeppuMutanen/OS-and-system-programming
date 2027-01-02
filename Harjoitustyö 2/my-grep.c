@@ -23,7 +23,8 @@ void find_row(FILE *input, const char* keyword) {
             fprintf(stderr, "malloc failed");
             exit(1);
         }
-        // setting keyword position and current match to 0
+        // setting keyword position and current match to 0 and adding '\0' to the and of array
+        match_row[char_amount] = '\0';
         keyword_pos = 0;
         current_row_match = 0;
         
