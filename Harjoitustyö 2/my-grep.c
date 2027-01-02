@@ -71,7 +71,7 @@ FILE* file_handler(const char *file) {
     handle = fopen(file, "r");
 
     if (handle == NULL) {
-        fprintf(stderr, "my-grep cannot open file\n");
+        fprintf(stderr, "my-grep: cannot open file\n");
         exit(1);
     }
 
